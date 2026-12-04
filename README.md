@@ -44,7 +44,13 @@ cafeshop-linux-ops/
 - **Automation (Bash + Cron):** Tự động kiểm tra sức khỏe server mỗi 5 phút (`health_check.sh`), tự động dump và nén MySQL hàng ngày lúc 02:00 (`backup_mysql.sh`), và quét log lỗi (`scan_error_logs.sh`).
 - **Monitoring & Troubleshooting:** Theo dõi HTTP/SSL uptime qua Uptime Kuma, tài nguyên container qua cAdvisor (truy cập qua SSH Tunnel), kèm tài liệu diễn tập 3 sự cố thực tế trong [docs/RUNBOOK.md](docs/RUNBOOK.md).
 
-## Kết quả thực tế (Cập nhật ảnh chụp màn hình sau khi chạy trên VPS)
-- [ ] `sudo ufw status verbose` & `docker compose ps`
-- [ ] Kết quả chạy `scripts/health_check.sh` & `scripts/backup_mysql.sh`
-- [ ] Dashboard Uptime Kuma theo dõi `https://buithanhtung.tech`
+## Kết quả triển khai thực tế
+
+### 1. Giám sát Uptime & SSL (`https://buithanhtung.tech`)
+![Uptime Kuma Dashboard](docs/images/uptime-kuma.png)
+
+### 2. Giám sát CPU & RAM Container qua cAdvisor
+![cAdvisor Resource Monitoring](docs/images/cadvisor.png)
+
+### 3. Trạng thái Container & Cấu hình Firewall (`UFW`) trên VPS
+![Docker Containers & UFW Firewall](docs/images/docker-ufw.jpg)
